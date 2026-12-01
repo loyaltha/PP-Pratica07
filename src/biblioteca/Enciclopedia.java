@@ -4,11 +4,16 @@ public class Enciclopedia implements Imprimivel, ItemAcervo {
     private String titulo;
     private int volume;
 
+    private static int totalEnciclopedias = 0;
+
     public Enciclopedia (String titulo, int volume) {
         this.titulo = titulo;
         this.volume = volume;
+        Enciclopedia.totalEnciclopedias++;
         System.out.println("Enciclopédia '" + this.titulo + "' cadastrada no sistema.");
     }
+
+    public static int getTotalEnciclopedias() { return totalEnciclopedias; }
 
     @Override
     public String getTipo() {

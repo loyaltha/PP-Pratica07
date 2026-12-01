@@ -3,8 +3,8 @@ package biblioteca;
 public class Aluno extends Usuario {
     private int matricula;
 
-    public Aluno(String nome, int matricula, ServicoNotificacao notificador) {
-        super(nome, notificador);
+    public Aluno(String nome, int matricula, ServicoNotificacao notificador, BibliotecaMediator mediator) {
+        super(nome, notificador, mediator);
         this.matricula = matricula;
     }
 

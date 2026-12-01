@@ -3,8 +3,8 @@ package biblioteca;
 public class Professor extends Usuario {
     private String departamento;
 
-    public Professor(String nome, String departamento, ServicoNotificacao notificador) {
-        super(nome, notificador);
+    public Professor(String nome, String departamento, ServicoNotificacao notificador, BibliotecaMediator mediator) {
+        super(nome, notificador, mediator);
         this.departamento = departamento;
     }
 

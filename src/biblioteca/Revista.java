@@ -5,11 +5,17 @@ public class Revista implements Imprimivel, ItemEmprestavel {
     private int edicao;
     private boolean disponivel = true;
 
+    private static int totalRevistas = 0;
+
     public Revista(String titulo, int edicao) {
         this.titulo = titulo;
         this.edicao = edicao;
+        Revista.totalRevistas++;
         System.out.println("Revista '" + this.titulo + "' cadastrada no sistema.");
     }
+
+    public static int getTotalRevistas() { return totalRevistas; }
+
     @Override
     public String getTipo() {
         return "Revista";

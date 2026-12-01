@@ -2,43 +2,32 @@ package biblioteca;
 
 public abstract class Usuario implements Imprimivel {
     protected String nome;
-    private Emprestimo emprestimoAtivo; // Associação indireta através do mediador
-    protected ServicoNotificacao notificador; // Dependência de uma abstração (DIP)
+    private Emprestimo emprestimoAtivo;
+    protected ServicoNotificacao notificador; // DIP
+    protected BibliotecaMediator mediator;      // Padrão Mediator
 
-    // Construtor com Injeção de Dependência (DIP)
-    public Usuario(String nome, ServicoNotificacao notificador) {
+    public Usuario(String nome, ServicoNotificacao notificador, BibliotecaMediator mediator) {
         this.nome = nome;
         this.notificador = notificador;
+        this.mediator = mediator;
     }
 
     public abstract int obterDiasDevolucao();
 
-    // Delega a ação de alugar para o mediador Emprestimo (dependendo da abstração ItemEmprestavel)
     public boolean alugar(ItemEmprestavel item) {
-        Emprestimo emp = Emprestimo.registrar(this, item, this.notificador);
-        return emp != null; // Se retornou um objeto, o aluguel deu certo
+        return this.mediator.solicitarEmprestimo(this, item);
     }
 
-    // Sobrecarga do método alugar delegando para o mediador
     public boolean alugar(ItemEmprestavel item, boolean renovacao) {
         if (renovacao) {
-            if (this.emprestimoAtivo == null || !this.emprestimoAtivo.getItem().equals(item)) {
-                this.notificador.notificar(this.nome + " não pode renovar um item que não está em sua posse.");
-                return false;
-            }
-            return this.emprestimoAtivo.renovar();
+            return this.mediator.solicitarRenovacao(this, item);
         } else {
-            return this.alugar(item); 
+            return this.alugar(item);
         }
     }
 
-    // Delega a devolução para o mediador
     public void devolver() {
-        if (this.emprestimoAtivo == null) {
-            this.notificador.notificar(this.nome + " não tem nenhum item para devolver.");
-            return;
-        }
-        this.emprestimoAtivo.finalizar();
+        this.mediator.solicitarDevolucao(this);
     }
 
     public String getNome() { return nome; }
@@ -49,4 +38,7 @@ public abstract class Usuario implements Imprimivel {
 
     public ServicoNotificacao getNotificador() { return notificador; }
     public void setNotificador(ServicoNotificacao notificador) { this.notificador = notificador; }
+
+    public BibliotecaMediator getMediator() { return mediator; }
+    public void setMediator(BibliotecaMediator mediator) { this.mediator = mediator; }
 }
